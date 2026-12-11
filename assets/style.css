@@ -153,8 +153,8 @@ body::after {
 
 /* ---------- sections ---------- */
 .sec { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
 
 /* problem */
 .quote { font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1.12; letter-spacing: -.015em; max-width: 22ch; position: relative; text-wrap: balance; }
@@ -175,8 +175,8 @@ body::after {
 @media (max-width: 760px) { .ba { grid-template-columns: 1fr; } .quote::before { position: static; margin-right: .1em; } }
 
 /* fly-in (sheets landing) */
-.fly { opacity: 0; transform: translate3d(var(--fx, 40px), 90px, 0) rotate(var(--fr, 7deg)) rotateX(35deg); transition: opacity .7s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.fly.in { opacity: 1; transform: rotate(var(--rest, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.js .fly { opacity: 0; transform: translate3d(var(--fx, 40px), 90px, 0) rotate(var(--fr, 7deg)) rotateX(35deg); transition: opacity .7s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .fly.in { opacity: 1; transform: rotate(var(--rest, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .fly.in.tilting { transition: transform .15s linear; transition-delay: 0s; }
 .post a[data-tilt] { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .4s var(--ease), box-shadow .3s var(--ease); }
 .post a.tilting { transition: transform .15s linear, box-shadow .3s; }
@@ -344,6 +344,6 @@ details[open] .pm::after { transform: rotate(0); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .fly, .reveal { opacity: 1; transform: none; }
+  .js .fly, .js .reveal { opacity: 1; transform: none; }
   .msg { opacity: 1; transform: none; }
 }
