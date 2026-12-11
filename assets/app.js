@@ -346,6 +346,21 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* ---------- Digistore24 affiliate attribution (no cookie, no storage, no external script) ---------- */
+  (function () {
+    var q = new URLSearchParams(location.search), aff = q.get('aff'), cam = q.get('cam') || q.get('campaignkey');
+    if (!aff || !/^[\w.-]{1,64}$/.test(aff)) return;
+    if (cam && !/^[\w.-]{1,64}$/.test(cam)) cam = null;
+    doc.querySelectorAll('a[href]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      var ds = /(^|\.)checkout-ds24\.com$/.test(u.hostname), own = u.hostname === location.hostname && u.pathname !== location.pathname;
+      if (!ds && !own) return;
+      u.searchParams.set('aff', aff); if (cam) u.searchParams.set('cam', cam);
+      a.setAttribute('href', u.toString());
+    });
+  })();
+
   /* ---------- reveal & fly-in ---------- */
   var anim = doc.querySelectorAll('.reveal, .fly');
   /* robots, screenshot tools and reviewers see the whole page at once */
